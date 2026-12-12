@@ -59,7 +59,7 @@ class TutaBackendTest {
         ),
     )
     private val sessions = FakeSessionSource()
-    private val storage = InMemoryBackendStorage()
+    private val storage = InMemoryBackendStorage(TestLogger())
     private val backend = TutaBackend(storage, api, sessions)
     private val listener = RecordingSyncListener()
 

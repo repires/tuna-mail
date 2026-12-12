@@ -33,7 +33,12 @@ class TutaConfidentialTest {
         ),
     )
     private val passwords = TutaRecipientPasswords()
-    private val backend = TutaBackend(InMemoryBackendStorage(), api, FakeSessionSource(), passwords = passwords)
+    private val backend = TutaBackend(
+        InMemoryBackendStorage(TestLogger()),
+        api,
+        FakeSessionSource(),
+        passwords = passwords,
+    )
 
     @Before
     fun setUp() {

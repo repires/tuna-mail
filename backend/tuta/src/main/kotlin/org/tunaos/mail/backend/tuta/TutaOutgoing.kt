@@ -153,7 +153,7 @@ internal data class TutaOutgoing(
         }
 
         private fun Part.toAttachment(mimeType: String): OutgoingAttachment {
-            val bytes = MimeUtility.decodeBody(body).use { it.readBytes() }
+            val bytes = MimeUtility.decodeBody(body, Log).use { it.readBytes() }
             return OutgoingAttachment(
                 name = fileName() ?: "attachment",
                 mimeType = mimeType,

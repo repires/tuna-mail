@@ -102,7 +102,7 @@ internal object ProtonOutgoingMailMapper {
     }
 
     private fun Part.toAttachment(): ProtonOutgoingAttachment {
-        val data = MimeUtility.decodeBody(body).use { it.readBytes() }
+        val data = MimeUtility.decodeBody(body, Log).use { it.readBytes() }
         return ProtonOutgoingAttachment(
             name = fileName() ?: "attachment",
             mimeType = mimeType,

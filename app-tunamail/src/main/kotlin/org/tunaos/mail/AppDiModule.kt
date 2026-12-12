@@ -4,7 +4,7 @@ import app.k9mail.feature.widget.shortcut.LauncherShortcutActivity
 import com.fsck.k9.AppConfig
 import com.fsck.k9.DefaultAppConfig
 import com.fsck.k9.activity.MessageCompose
-import net.thunderbird.app.common.appCommonModule
+import net.thunderbird.app.common.appCommonDiModule
 import net.thunderbird.core.common.oauth.OAuthConfigurationFactory
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
@@ -20,7 +20,7 @@ import org.tunaos.mail.widget.widgetDiModule
 
 val appDiModule = module {
     includes(tunaMailFeatureFlagDiModule)
-    includes(appCommonModule)
+    includes(appCommonDiModule)
 
     includes(widgetDiModule)
     includes(featureDiModule)

@@ -1,28 +1,24 @@
 package org.tunaos.mail.feature
 
-import app.k9mail.feature.migration.launcher.featureMigrationModule
-import app.k9mail.feature.onboarding.migration.onboardingMigrationModule
-import app.k9mail.feature.telemetry.telemetryModule
-import net.thunderbird.android.feature.mail.message.reader.api.css.DefaultCssClassNameProvider
-import net.thunderbird.app.common.feature.funding.fundingModule
-import net.thunderbird.feature.account.settings.featureAccountSettingsModule
+import app.k9mail.feature.migration.launcher.featureMigrationLauncherDiModule
+import app.k9mail.feature.onboarding.migration.featureOnboardingMigrationDiModule
+import app.k9mail.feature.telemetry.featureTelemetryDiModule
+import net.thunderbird.app.common.feature.mail.message.reader.DefaultCssClassNameProvider
+import net.thunderbird.feature.account.settings.featureAccountSettingsDiModule
 import net.thunderbird.feature.funding.api.FundingSettings
-import net.thunderbird.feature.funding.featureFundingModule
-import net.thunderbird.feature.mail.message.list.internal.featureMessageListModule
+import net.thunderbird.feature.funding.featureFundingDiModule
+import net.thunderbird.feature.mail.message.list.internal.featureMailMessageListDiModule
 import net.thunderbird.feature.mail.message.reader.api.css.CssClassNameProvider
-import net.thunderbird.feature.thundermail.thunderbird.inject.featureThundermailModule
 import org.koin.dsl.module
 import org.tunaos.mail.BuildConfig
 
 internal val featureDiModule = module {
-    includes(featureAccountSettingsModule)
-    includes(telemetryModule)
-    includes(featureFundingModule)
-    includes(onboardingMigrationModule)
-    includes(featureMigrationModule)
-    includes(featureMessageListModule)
-    includes(featureThundermailModule)
-    includes(fundingModule)
+    includes(featureAccountSettingsDiModule)
+    includes(featureTelemetryDiModule)
+    includes(featureFundingDiModule)
+    includes(featureOnboardingMigrationDiModule)
+    includes(featureMigrationLauncherDiModule)
+    includes(featureMailMessageListDiModule)
 
     single<FundingSettings> {
         TunaMailFundingSettings()

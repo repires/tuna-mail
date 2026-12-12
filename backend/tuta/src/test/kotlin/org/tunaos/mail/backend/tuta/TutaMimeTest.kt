@@ -20,7 +20,8 @@ import org.tunaos.tuta.Attachment
 import org.tunaos.tuta.Message
 
 class TutaMimeTest {
-    private val messageExtractor = MessageExtractor(TestLogger())
+    private val logger = TestLogger()
+    private val messageExtractor = MessageExtractor(logger)
 
     @Before
     fun setUp() {
@@ -64,7 +65,7 @@ class TutaMimeTest {
         assertThat(related.bodyParts[1].contentId).isEqualTo("logo")
 
         val pdf = mixed.bodyParts[1]
-        assertThat(MimeUtility.decodeBody(pdf.body).use { it.readBytes().decodeToString() }).isEqualTo("%PDF-")
+        assertThat(MimeUtility.decodeBody(pdf.body, logger).use { it.readBytes().decodeToString() }).isEqualTo("%PDF-")
         assertThat(pdf.disposition!!.contains("attachment")).isEqualTo(true)
     }
 

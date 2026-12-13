@@ -12,7 +12,7 @@ name: Tuna Mail - Upstream sync
 #
 # GITHUB_TOKEN cannot push a commit that changes .github/workflows, and upstream changes its
 # workflows often. Give the repository an UPSTREAM_SYNC_SSH_KEY secret (the private half of a
-# deploy key with write access); checkout and the push then go over SSH with it. Without it
+# deploy key with write access); the push, and only the push, then goes over SSH with it. Without it
 # such merges fail to push and the issue says so.
 
 on:
@@ -46,8 +46,10 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
-          ssh-key: ${{ secrets.UPSTREAM_SYNC_SSH_KEY }}
-          token: ${{ github.token }}
+          # No credential stays in .git/config: the merged tree is built below, and
+          # the deploy key must not be readable while that runs. Only the Push step
+          # gets it.
+          persist-credentials: false
 
       - name: Merge
         id: merge
@@ -97,7 +99,19 @@ jobs:
       - name: Push
         id: push
         if: steps.merge.outputs.changed == 'true'
-        run: git push origin HEAD:main
+        env:
+          UPSTREAM_SYNC_SSH_KEY: ${{ secrets.UPSTREAM_SYNC_SSH_KEY }}
+        run: |
+          # The write credential exists only in this step, after the merged tree was built.
+          if [ -n "$UPSTREAM_SYNC_SSH_KEY" ]; then
+            key="$RUNNER_TEMP/upstream-sync-key"
+            (umask 077; printf '%s\n' "$UPSTREAM_SYNC_SSH_KEY" > "$key")
+            trap 'rm -f "$key"' EXIT
+            GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+              git push "git@github.com:${GITHUB_REPOSITORY}.git" HEAD:main
+          else
+            git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
+          fi
 
       - name: Close the sync issue
         if: success()

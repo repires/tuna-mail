@@ -235,6 +235,10 @@ dependencies {
     testImplementation(projects.feature.changelog.internal)
 
     testImplementation(libs.appauth)
+
+    // Required for ExportedProvidersTest (merged manifest assertions)
+    testImplementation(projects.core.android.testing)
+    testImplementation(libs.androidx.test.core)
 }
 
 codeCoverage {

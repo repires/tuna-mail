@@ -27,6 +27,16 @@
             android:theme="@style/Theme.TunaMail.DayNight.Dialog.Translucent"
             />
 
+        <!--
+            Upstream's K-9 Mail / Thunderbird migration provider answers settings export, passwords
+            included, to those apps. Tuna Mail has no migration app (see docs/tunamail/MAINTAINING.md),
+            so the provider is removed from this app's merged manifest instead of dropping the
+            dependency line in app-common/build.gradle.kts, which upstream's daily sync would touch.
+        -->
+        <provider
+            android:name="app.k9mail.feature.migration.provider.SettingsProvider"
+            tools:node="remove"
+            />
         <provider
             android:name="androidx.startup.InitializationProvider"
             android:authorities="${applicationId}.androidx-startup"

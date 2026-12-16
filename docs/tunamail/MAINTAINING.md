@@ -76,7 +76,12 @@ and no Tuna Mail app. If it would, it goes upstream.
 - **No telemetry, no funding, no Thundermail, no Thunderbird migration:** it depends on
   `feature:telemetry:noop`, `feature:funding:noop`, `feature:migration:launcher:noop`,
   `feature:onboarding:migration:noop` and the empty `feature:thundermail:k9mail` module, binds a
-  `FundingSettings` that never reminds, and ships no Thundermail OAuth configuration.
+  `FundingSettings` that never reminds, and ships no Thundermail OAuth configuration. Upstream's
+  migration *provider* answers settings export, server passwords included, to K-9 Mail and
+  Thunderbird builds signed with upstream's certificates; it is removed in
+  `app-tunamail/src/main/AndroidManifest.xml` (`tools:node="remove"`) rather than by dropping the
+  `feature:migration:provider` line in `app-common/build.gradle.kts`, so the daily merge has one
+  less seam. `ExportedProvidersTest` keeps it out of the merged manifest.
 - **Feature flags:** the flag catalog knows only the apps `k9` and `thunderbird`, so
   `TunaMailApp.appName` reports `k9` and Tuna Mail follows K-9 Mail's catalog overrides. Flags Tuna
   Mail must not follow are pinned by `TunaMailFeatureFlagProvider`, bound in the evaluator's
